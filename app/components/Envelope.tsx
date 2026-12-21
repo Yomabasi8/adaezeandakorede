@@ -59,14 +59,12 @@ export function Envelope({ hashtag }: { hashtag: string }) {
             className="env-seal"
             onClick={() => {
               if (stage !== "closed") return;
-              // Let the hero video use this tap to unlock playback on phones.
-              window.dispatchEvent(new Event("invitation:tap"));
               setStage("spinning");
             }}
             aria-label="Open the invitation"
             disabled={stage !== "closed"}
           >
-            <Image src="/seal.png" alt="" width={516} height={516} priority />
+            <Image src="/seal-sage.png" alt="" width={516} height={516} priority />
           </button>
 
           <p className="env-tap">Tap to Open</p>

@@ -8,8 +8,8 @@
   --gold: #b48a4a;
   --gold-soft: #d6bc8a;
   --gold-pale: #e9d8b4;
-  --wine: #7a1b21;
-  --wine-deep: #561116;
+  --navy: #1f2a44;
+  --navy-deep: #141c30;
   --ink: #3a2a22;
   --ink-soft: #6d5a4c;
 
@@ -35,7 +35,7 @@ body {
 }
 
 ::selection {
-  background: var(--wine);
+  background: var(--navy);
   color: var(--ivory);
 }
 
@@ -47,12 +47,12 @@ body {
   z-index: 50;
   overflow: hidden;
 }
-/* Wine backdrop, seen around the card on wide screens; it fades as the envelope opens. */
+/* Navy backdrop, seen around the card on wide screens; it fades as the envelope opens. */
 .envelope::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(80% 80% at 50% 45%, #7a1b21, #3d0b0f);
+  background: radial-gradient(80% 80% at 50% 45%, #1f2a44, #0f1626);
   transition: opacity 0.9s ease 0.2s;
 }
 .stage-opening.envelope::before {
@@ -251,9 +251,9 @@ html.is-open .reveal.in {
     radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.5), transparent 70%),
     var(--cream);
 }
-.section-wine {
+.section-navy {
   background:
-    radial-gradient(80% 70% at 50% 30%, #8c242b 0%, var(--wine) 45%, var(--wine-deep) 100%);
+    radial-gradient(80% 70% at 50% 30%, #2c3a5c 0%, var(--navy) 45%, var(--navy-deep) 100%);
   color: var(--ivory);
 }
 
@@ -287,7 +287,7 @@ html.is-open .reveal.in {
   text-transform: uppercase;
   color: var(--gold);
 }
-.section-wine .eyebrow { color: var(--gold-soft); }
+.section-navy .eyebrow { color: var(--gold-soft); }
 
 .flourish {
   display: block;
@@ -328,11 +328,11 @@ html.is-open .reveal.in {
 }
 .btn-outline:hover { background: var(--gold); color: var(--ivory); }
 .btn-gold {
-  border: 1px solid var(--wine);
-  background: var(--wine);
+  border: 1px solid var(--navy);
+  background: var(--navy);
   color: var(--ivory);
 }
-.btn-gold:hover { background: var(--wine-deep); }
+.btn-gold:hover { background: var(--navy-deep); }
 
 /* ═══════════════ Hero ═══════════════ */
 
@@ -342,13 +342,13 @@ html.is-open .reveal.in {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #2a0a0e;
+  background: #0f1626;
 }
 /* A soft, blurred wash of the photo around the card on wide screens. */
 .hero-backdrop {
   position: absolute;
   inset: -60px;
-  background: url("/hands-blur.jpg") center / cover no-repeat;
+  background: url("/hands-blur.jpg?v=3") center / cover no-repeat;
   filter: blur(26px) brightness(0.55);
 }
 
@@ -358,7 +358,7 @@ html.is-open .reveal.in {
   width: 100%;
   height: 100svh;
   overflow: hidden;
-  background: rgb(36, 8, 12);
+  background: rgb(14, 20, 36);
   opacity: 0;
   transform: translateY(40px) scale(0.86);
   transition:
@@ -379,62 +379,45 @@ html.is-open .hero-card {
     box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
   }
 }
-.hero-video {
+.hero-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
-  /* lift the clasped hands clear of the names; the solid shade covers the bottom */
-  transform: translateY(-12%);
+  object-position: 50% 50%;
+  /* lift the ring hand clear of the names; the solid shade covers the floor below */
+  transform: translateY(-24%) scale(1.06);
+  transform-origin: 40% 55%;
 }
-/* If a phone still refuses to play, the poster drifts gently instead of sitting still. */
-.hero-video.is-still {
-  animation: hero-still-drift 9s ease-out both;
+/* A slow settle once the card opens, so the photo feels alive. */
+html.is-open .hero-photo {
+  animation: hero-photo-settle 7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes hero-still-drift {
-  from { transform: translateY(-12%) scale(1); }
-  to { transform: translateY(-12%) scale(1.08); }
+@keyframes hero-photo-settle {
+  from { transform: translateY(-24%) scale(1.06); }
+  to { transform: translateY(-24%) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-video.is-still { animation: none; }
+  html.is-open .hero-photo { animation: none; transform: translateY(-24%); }
 }
-/* Wine shade rising from the bottom so the names read over the white shirts. */
+/* Navy shade rising from the bottom so the names read over the photo. */
 .hero-shade {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
       180deg,
-      rgba(42, 10, 14, 0.12) 0%,
-      rgba(42, 10, 14, 0) 20%,
-      rgba(42, 10, 14, 0) 40%,
-      rgba(42, 10, 14, 0.55) 50%,
-      rgba(36, 8, 12, 0.88) 60%,
-      rgba(36, 8, 12, 0.96) 68%,
-      rgb(36, 8, 12) 76%,
-      rgb(36, 8, 12) 100%
+      rgba(14, 20, 36, 0.12) 0%,
+      rgba(14, 20, 36, 0) 20%,
+      rgba(14, 20, 36, 0) 40%,
+      rgba(14, 20, 36, 0.55) 50%,
+      rgba(14, 20, 36, 0.88) 60%,
+      rgba(14, 20, 36, 0.96) 68%,
+      rgb(14, 20, 36) 76%,
+      rgb(14, 20, 36) 100%
     );
 }
-.hero-border {
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(233, 201, 119, 0.75);
-  outline: 1px solid rgba(233, 201, 119, 0.35);
-  outline-offset: 4px;
-  pointer-events: none;
-}
-.hero-corner {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  color: #e9c977;
-}
-.hero-corner.tl { top: -6px; left: -6px; }
-.hero-corner.tr { top: -6px; right: -6px; transform: scaleX(-1); }
-.hero-corner.bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
-.hero-corner.br { bottom: -6px; right: -6px; transform: scale(-1, -1); }
 
 .hero-text {
   position: absolute;
@@ -452,7 +435,7 @@ html.is-open .hero-card {
   width: 115%;
   height: 72%;
   translate: -50% 0;
-  background: radial-gradient(closest-side, rgba(36, 8, 12, 0.7), rgba(36, 8, 12, 0.35) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(14, 20, 36, 0.7), rgba(14, 20, 36, 0.35) 60%, transparent);
   z-index: -1;
   pointer-events: none;
 }
@@ -467,7 +450,7 @@ html.is-open .hero-card {
   color: #f3d58e;
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.9),
-    0 0 14px rgba(36, 8, 12, 0.95);
+    0 0 14px rgba(14, 20, 36, 0.95);
 }
 .hero-names {
   margin: 0.6rem 0 1.4rem;
@@ -481,7 +464,7 @@ html.is-open .hero-card {
   color: #fbefd9;
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.55),
-    0 0 18px rgba(36, 8, 12, 0.9),
+    0 0 18px rgba(14, 20, 36, 0.9),
     0 2px 30px rgba(0, 0, 0, 0.5);
 }
 .hero-amp {
@@ -557,7 +540,7 @@ html.is-open .hero-card {
 
 /* ── Our Story: the note card ── */
 .story-note-section {
-  background: #3d0103;
+  background: #1f2a44;
   /* no bottom padding: the arm runs to the section's edge, as if reaching in from below */
   padding-top: clamp(1rem, 4vw, 3rem);
 }
@@ -565,109 +548,43 @@ html.is-open .hero-card {
   width: min(100%, 620px);
   margin-inline: auto;
 }
-/* Top (bow) and bottom (hand) slices sit over a plain paper strip that repeats
+/* Top (card edge) and bottom (hand) slices sit over a plain paper strip that repeats
    to fit however much story there is. Padding % is relative to the card width. */
 .note {
-  padding: 47% 13% 56%;
+  padding: 23% 13% 56%;
   background:
-    url("/note-top.jpg") center top / 100% auto no-repeat,
-    url("/note-bottom.jpg") center bottom / 100% auto no-repeat,
-    url("/note-mid.jpg") center top / 100% auto repeat-y;
+    url("/note-top.jpg?v=3") center top / 100% auto no-repeat,
+    url("/note-bottom.jpg?v=3") center bottom / 100% auto no-repeat,
+    url("/note-mid.jpg?v=3") center top / 100% auto repeat-y;
 }
 .note .section-title { margin-bottom: 0; }
-.note .section-title h2 { color: var(--wine); }
-.note .portrait { width: min(62vw, 300px); margin-top: 4.5rem; }
+.note .section-title h2 { color: var(--navy); }
+.note .portrait { width: min(62vw, 300px); margin-top: 3rem; }
 .note .portrait figcaption {
-  color: var(--wine);
+  margin-top: 1.25rem;
+  color: var(--navy);
   font-size: clamp(1.7rem, 7vw, 2.4rem);
   white-space: nowrap;
 }
 .note .timeline-year { color: var(--gold); border-color: var(--gold-soft); }
-.note .timeline-item h3 { color: var(--wine); }
+.note .timeline-item h3 { color: var(--navy); }
 .note .timeline-item p { color: var(--ink-soft); }
 .note .timeline-item:not(:last-child)::after {
   background: linear-gradient(180deg, transparent, var(--gold-soft), transparent);
 }
 .note .story-closing { color: var(--ink); }
 
-/* ── Gilded frame ── */
+/* ── Story portrait ── */
 .portrait {
   width: min(70vw, 340px);
   margin: 5rem auto clamp(3.5rem, 9vw, 4.5rem);
   text-align: center;
 }
-.ornate-frame {
-  position: relative;
-}
-.of-moulding {
-  position: relative;
-  padding: 15px;
-  background: linear-gradient(
-    135deg,
-    #7a5418 0%, #e9c977 14%, #fff0b8 24%, #b8862e 40%,
-    #f3d98a 56%, #8a6420 74%, #f0d48a 88%, #9a7024 100%
-  );
-  box-shadow:
-    0 36px 60px -24px rgba(0, 0, 0, 0.75),
-    0 0 0 1px #4a2e0c,
-    inset 0 0 0 1px rgba(255, 244, 200, 0.6),
-    inset 0 0 14px rgba(74, 46, 12, 0.65);
-}
-/* a row of beads around the moulding */
-.of-moulding::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 3px dotted rgba(255, 244, 200, 0.8);
-  pointer-events: none;
-}
-.of-lip {
-  padding: 7px;
-  background: linear-gradient(135deg, #34070c, #5a1218 50%, #34070c);
-  box-shadow:
-    inset 0 0 0 1px #4a2e0c,
-    inset 0 3px 8px rgba(0, 0, 0, 0.6);
-}
-.of-picture {
-  position: relative;
-  border: 2px solid #e9c977;
-}
-.of-picture img {
+.portrait-rings {
   display: block;
   width: 100%;
   height: auto;
 }
-.of-picture::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
-}
-.of-corner {
-  position: absolute;
-  width: 30%;
-  max-width: 112px;
-  aspect-ratio: 1;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
-  pointer-events: none;
-}
-.of-corner.tl { top: -16px; left: -16px; }
-.of-corner.tr { top: -16px; right: -16px; transform: scaleX(-1); }
-.of-corner.bl { bottom: -16px; left: -16px; transform: scaleY(-1); }
-.of-corner.br { bottom: -16px; right: -16px; transform: scale(-1, -1); }
-.of-crest {
-  position: absolute;
-  left: 50%;
-  width: 52%;
-  max-width: 200px;
-  aspect-ratio: 220 / 96;
-  translate: -50% 0;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
-  pointer-events: none;
-}
-.of-crest.top { bottom: 100%; margin-bottom: -18px; }
-.of-crest.bottom { top: 100%; margin-top: -18px; transform: scaleY(-1); }
 
 .portrait figcaption {
   margin-top: 3rem;
@@ -708,9 +625,12 @@ html.is-open .hero-card {
 }
 .timeline-item h3 {
   margin: 1rem auto 0.5rem;
-  font-family: var(--script);
-  font-weight: 400;
-  font-size: clamp(2.1rem, 7vw, 2.7rem);
+  /* Elegant but easy to read: the site's serif in italic, rather than the script. */
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 6.6vw, 2.4rem);
+  letter-spacing: 0.01em;
   line-height: 1.2;
   color: #f6dcc0;
 }
@@ -765,7 +685,7 @@ html.is-open .hero-card {
 .toast-light .toast p { color: var(--ink); }
 .toast-light .toast p::before,
 .toast-light .toast p::after { color: var(--gold); }
-.toast-light .toast footer { color: var(--wine); }
+.toast-light .toast footer { color: var(--navy); }
 .toast footer {
   margin-top: 1.5rem;
   font-family: var(--script);
@@ -803,7 +723,7 @@ html.is-open .hero-card {
   font-family: var(--script);
   font-size: 2.5rem;
   line-height: 1;
-  color: var(--wine);
+  color: var(--navy);
 }
 .calendar-year {
   font-family: var(--sans);
@@ -842,7 +762,7 @@ html.is-open .hero-card {
   inset: -6%;
   width: 112%;
   height: 112%;
-  fill: var(--wine);
+  fill: var(--navy);
   animation: heartbeat 2.4s ease-in-out infinite;
 }
 .calendar-day.is-wedding span { position: relative; }
@@ -867,7 +787,7 @@ html.is-open .hero-card {
   text-align: center;
   padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
   background:
-    radial-gradient(90% 80% at 50% 20%, #8c242b 0%, var(--wine) 50%, var(--wine-deep) 100%);
+    radial-gradient(90% 80% at 50% 20%, #2c3a5c 0%, var(--navy) 50%, var(--navy-deep) 100%);
   color: var(--ivory);
   box-shadow: 0 24px 50px -28px rgba(86, 17, 22, 0.6);
   outline: 1px solid rgba(214, 188, 138, 0.45);
@@ -933,21 +853,6 @@ html.is-open .hero-card {
   background: #fffdf9;
   box-shadow: 0 30px 60px -40px rgba(58, 42, 34, 0.35);
 }
-.colours-border {
-  position: absolute;
-  inset: 12px;
-  border: 1px solid var(--gold-soft);
-  outline: 1px solid rgba(214, 188, 138, 0.5);
-  outline-offset: 4px;
-  pointer-events: none;
-  color: var(--gold);
-}
-.colours-border .hero-corner {
-  position: absolute;
-  width: 56px;
-  height: 56px;
-}
-
 /* Plain round colour circles: two by two on phones, one row on wider screens. */
 .swatches {
   list-style: none;
@@ -1004,7 +909,7 @@ html.is-open .hero-card {
   margin: 0 0 1rem;
   font-family: var(--script);
   font-size: 2rem;
-  color: var(--wine);
+  color: var(--navy);
 }
 
 .colours-title { margin-bottom: clamp(1.75rem, 6vw, 2.75rem); }
@@ -1015,7 +920,7 @@ html.is-open .hero-card {
   font-size: clamp(2.3rem, 9vw, 3.8rem);
   line-height: 0.95;
   letter-spacing: -0.01em;
-  color: var(--wine);
+  color: var(--navy);
 }
 
 .colours-note {
@@ -1078,7 +983,7 @@ html.is-open .hero-card {
   font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--wine);
+  color: var(--navy);
   text-decoration: none;
   border-bottom: 1px solid var(--gold-soft);
 }
@@ -1124,7 +1029,7 @@ html.is-open .hero-card {
   font-weight: 500;
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--wine) !important;
+  color: var(--navy) !important;
 }
 
 /* ═══════════════ Footer ═══════════════ */
@@ -1132,7 +1037,7 @@ html.is-open .hero-card {
 .site-footer {
   padding: 5rem 1.5rem 4rem;
   text-align: center;
-  background: var(--wine-deep);
+  background: var(--navy-deep);
   color: var(--gold-soft);
 }
 .footer-mono {

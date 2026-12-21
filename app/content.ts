@@ -3,7 +3,7 @@
 export const couple = {
   bride: "Adaeze",
   groom: "Akorede",
-  hashtag: "#AandKForever",
+  hashtag: "#AA4ever",
 };
 
 // Saturday, 20 February 2027. The countdown runs to midnight West Africa Time
@@ -56,7 +56,7 @@ export const account = {
 };
 
 // "Colours of the Day". Leave the list empty to show the "revealed soon" state.
-// When the colours are ready, add them like: { name: "Wine", hex: "#7A1B21" }.
+// When the colours are ready, add them like: { name: "Navy", hex: "#1F2A44" }.
 // `group` is optional, e.g. "Ladies" / "Gentlemen" to show two rows.
 export const colours: { name: string; hex: string; group?: string }[] = [
   { name: "Champagne Gold", hex: "#CFAF74" },

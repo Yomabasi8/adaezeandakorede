@@ -24,10 +24,10 @@ const sans = Jost({
 export const metadata: Metadata = {
   title: "Adaeze & Akorede · 20.02.2027",
   description:
-    "Adaeze & Akorede are getting married on Saturday, 20 February 2027. #AandKForever",
+    "Adaeze & Akorede are getting married on Saturday, 20 February 2027. #AA4ever",
   openGraph: {
     title: "Adaeze & Akorede · 20.02.2027",
-    description: "Tap to open our invitation. #AandKForever",
+    description: "Tap to open our invitation. #AA4ever",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Two hands reaching for each other at sunset, an engagement ring on her finger" }],
   },
   twitter: { card: "summary_large_image" },

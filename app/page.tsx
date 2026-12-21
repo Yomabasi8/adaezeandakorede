@@ -3,8 +3,6 @@ import { Countdown } from "./components/Countdown";
 import { CopyButton } from "./components/CopyButton";
 import { Colours } from "./components/Colours";
 import { Envelope } from "./components/Envelope";
-import { HeroVideo } from "./components/HeroVideo";
-import { OrnateFrame } from "./components/OrnateFrame";
 import { RevealObserver } from "./components/RevealObserver";
 import { account, couple, story, storyClosing, toast, wedding, wishlist } from "./content";
 
@@ -33,23 +31,6 @@ function Flourish({ light = false }: { light?: boolean }) {
       <path d="M136 12c-6-6-12-6-16 0 4 6 10 6 16 0Z" />
       <circle cx="98" cy="12" r="1.6" />
       <circle cx="142" cy="12" r="1.6" />
-    </svg>
-  );
-}
-
-/** Fine gold line-art flourish for the corners of the opening card. */
-function HeroCorner({ className }: { className: string }) {
-  return (
-    <svg className={`hero-corner ${className}`} viewBox="0 0 80 80" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
-        <path d="M6 74V14c0-4 4-8 8-8h60" />
-        <path d="M12 60V20c0-5 3-8 8-8h40" opacity=".6" />
-        <path d="M14 14c8 2 14 8 16 16-8-2-14-8-16-16Z" fill="currentColor" fillOpacity=".35" />
-        <path d="M30 30c6-2 10-8 8-14-4 0-8 4-8 9" />
-        <path d="M30 30c-2 6-8 10-14 8 0-4 4-8 9-8" />
-        <circle cx="38" cy="12" r="1.6" fill="currentColor" />
-        <circle cx="12" cy="38" r="1.6" fill="currentColor" />
-      </g>
     </svg>
   );
 }
@@ -105,14 +86,15 @@ export default function Home() {
         <header className="hero">
           <div className="hero-backdrop" aria-hidden="true" />
           <div className="hero-card">
-            <HeroVideo />
+            <Image
+              className="hero-photo"
+              src="/Images/hero-hands.jpg"
+              alt="Their hands resting together, her engagement ring on show, rose petals on the floor"
+              fill
+              priority
+              sizes="(min-width: 560px) 56svh, 100vw"
+            />
             <div className="hero-shade" aria-hidden="true" />
-            <div className="hero-border" aria-hidden="true">
-              <HeroCorner className="tl" />
-              <HeroCorner className="tr" />
-              <HeroCorner className="bl" />
-              <HeroCorner className="br" />
-            </div>
 
             <div className="hero-text">
               <p className="hero-kicker">We are getting married</p>
@@ -147,15 +129,14 @@ export default function Home() {
               </div>
 
               <figure className="portrait reveal">
-                <OrnateFrame>
-                  <Image
-                    src="/Images/rings.jpeg"
-                    alt="Two gold wedding bands set with diamonds"
-                    width={700}
-                    height={700}
-                    sizes="(max-width: 520px) 62vw, 300px"
-                  />
-                </OrnateFrame>
+                <Image
+                  className="portrait-rings"
+                  src="/Images/rings.png"
+                  alt="Two gold wedding bands set with diamonds"
+                  width={586}
+                  height={445}
+                  sizes="(max-width: 520px) 62vw, 300px"
+                />
                 <figcaption>{couple.bride} &amp; {couple.groom}</figcaption>
               </figure>
 
@@ -226,12 +207,6 @@ export default function Home() {
         <section id="colours" className="section colours-section">
           <div className="container narrow">
             <div className="colours-card center">
-              <div className="colours-border" aria-hidden="true">
-                <HeroCorner className="tl" />
-                <HeroCorner className="tr" />
-                <HeroCorner className="bl" />
-                <HeroCorner className="br" />
-              </div>
               <div className="colours-title reveal">
                 <Eyebrow>Dress Code · {wedding.shortDate}</Eyebrow>
                 <h2>Colours of the Day</h2>
