@@ -408,6 +408,7 @@ html.is-open .hero-card {
   position: absolute;
   width: 64px;
   height: 64px;
+  color: #e9c977;
 }
 .hero-corner.tl { top: -6px; left: -6px; }
 .hero-corner.tr { top: -6px; right: -6px; transform: scaleX(-1); }
@@ -924,60 +925,63 @@ html.is-open .hero-card {
 /* ═══════════════ Colours of the Day ═══════════════ */
 
 .colours-section {
-  overflow: hidden;
-  padding-block: clamp(2.5rem, 8vw, 4.5rem);
-  /* watercolour wash: rose at the top right, deep wine to near-black at the bottom left */
   background:
-    radial-gradient(55% 35% at 88% 4%, rgba(226, 160, 178, 0.95), transparent 70%),
-    radial-gradient(45% 30% at 60% 0%, rgba(201, 120, 145, 0.7), transparent 70%),
-    radial-gradient(40% 35% at 95% 45%, rgba(170, 60, 90, 0.6), transparent 70%),
-    radial-gradient(50% 40% at 5% 55%, rgba(120, 10, 32, 0.8), transparent 70%),
-    linear-gradient(165deg, #b5506c 0%, #8e2040 30%, #6b0d22 55%, #3a040f 80%, #1b0206 100%);
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 253, 248, 0.9), transparent 75%),
+    #efe8dc;
+}
+.colours-card {
+  position: relative;
+  padding: clamp(3.25rem, 10vw, 4.5rem) clamp(1.5rem, 6vw, 3.5rem);
+  background: #fffdf9;
+  box-shadow: 0 30px 60px -40px rgba(58, 42, 34, 0.35);
+}
+.colours-border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--gold-soft);
+  outline: 1px solid rgba(214, 188, 138, 0.5);
+  outline-offset: 4px;
+  pointer-events: none;
+  color: var(--gold);
+}
+.colours-border .hero-corner {
+  position: absolute;
+  width: 56px;
+  height: 56px;
 }
 
-/* The ribbon frame is drawn with border-image: its corners keep their shape and
-   the sides stretch to fit the content. Sizes use cqw (1% of the card width). */
-.ribbon-wrap {
-  width: min(100% - 1.5rem, 560px);
-  margin-inline: auto;
-  container-type: inline-size;
-}
-.ribbon-card {
-  border-style: solid;
-  border-width: 11cqw 9.5cqw;
-  border-image: url("/ribbon-frame.png") 110 95 fill / 11cqw 9.5cqw stretch;
-  padding: 0 3cqw 5cqw;
-  filter: drop-shadow(0 24px 40px rgba(20, 0, 6, 0.45));
-  /* never shorter than the frame's own proportions, so the scrolls aren't squashed */
-  aspect-ratio: 1000 / 1395;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.ribbon-rings {
-  display: block;
-  width: 19cqw;
-  height: auto;
-  margin: 0 auto 3cqw;
-}
-.ribbon-card .colours-title h2 {
-  font-size: 8.4cqw;
-  white-space: nowrap;
-}
-.ribbon-card .swatches {
+/* Plain round colour circles: two by two on phones, one row on wider screens. */
+.swatches {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  max-width: 260px;
+}
+@media (min-width: 560px) {
+  .swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 440px;
+  }
 }
 .swatch {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.75rem;
 }
 .swatch-chip {
   --c: #e9dcc6;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background: var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgba(58, 42, 34, 0.12),
+    0 0 0 3px #fffdf9,
+    0 0 0 4px var(--gold);
 }
 .swatch-chip.is-soon {
   background:
@@ -991,7 +995,11 @@ html.is-open .hero-card {
 }
 .swatch-name {
   font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
   text-transform: uppercase;
+  color: var(--ink-soft);
 }
 .swatch-group + .swatch-group { margin-top: 2rem; }
 .swatch-group-label {
@@ -1001,50 +1009,12 @@ html.is-open .hero-card {
   color: var(--wine);
 }
 
-/* Plain round colour circles: two by two on phones, one row on wider cards. */
-.ribbon-card .swatches {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7cqw 4cqw;
-  max-width: 64cqw;
-  margin-inline: auto;
-}
-@container (min-width: 460px) {
-  .ribbon-card .swatches {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: none;
-  }
-}
-.ribbon-card .swatch {
-  width: auto;
-  gap: 0.75rem;
-}
-.ribbon-card .swatch-chip {
-  width: 72px;
-  height: 72px;
-  box-shadow:
-    inset 0 0 0 1px rgba(58, 42, 34, 0.12),
-    0 0 0 3px #fff,
-    0 0 0 4px var(--gold);
-}
-.ribbon-card .swatch-name {
-  font-size: 0.66rem;
-  letter-spacing: 0.2em;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-.ribbon-card .colours-note {
-  margin-top: 2rem;
-  font-size: max(3.6cqw, 1.05rem);
-  line-height: 1.45;
-}
-
 .colours-title { margin-bottom: clamp(1.75rem, 6vw, 2.75rem); }
 .colours-title h2 {
-  margin: 0.4rem 0 0;
+  margin: 0.4rem 0 0.75rem;
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2.6rem, 10.6vw, 4.6rem);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 9vw, 3.8rem);
   line-height: 0.95;
   letter-spacing: -0.01em;
   color: var(--wine);

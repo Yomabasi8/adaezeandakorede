@@ -40,14 +40,14 @@ function Flourish({ light = false }: { light?: boolean }) {
 function HeroCorner({ className }: { className: string }) {
   return (
     <svg className={`hero-corner ${className}`} viewBox="0 0 80 80" aria-hidden="true">
-      <g fill="none" stroke="#e9c977" strokeWidth="1.2" strokeLinecap="round">
+      <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
         <path d="M6 74V14c0-4 4-8 8-8h60" />
         <path d="M12 60V20c0-5 3-8 8-8h40" opacity=".6" />
-        <path d="M14 14c8 2 14 8 16 16-8-2-14-8-16-16Z" fill="#e9c977" fillOpacity=".35" />
+        <path d="M14 14c8 2 14 8 16 16-8-2-14-8-16-16Z" fill="currentColor" fillOpacity=".35" />
         <path d="M30 30c6-2 10-8 8-14-4 0-8 4-8 9" />
         <path d="M30 30c-2 6-8 10-14 8 0-4 4-8 9-8" />
-        <circle cx="38" cy="12" r="1.6" fill="#e9c977" />
-        <circle cx="12" cy="38" r="1.6" fill="#e9c977" />
+        <circle cx="38" cy="12" r="1.6" fill="currentColor" />
+        <circle cx="12" cy="38" r="1.6" fill="currentColor" />
       </g>
     </svg>
   );
@@ -230,13 +230,18 @@ export default function Home() {
 
         {/* ── Colours of the Day ─────────────────────────────── */}
         <section id="colours" className="section colours-section">
-          {/* A white card inside a wine ribbon frame, with gold rings, on a watercolour wash. */}
-          <div className="ribbon-wrap">
-            <div className="ribbon-card center">
-              <Image className="ribbon-rings" src="/rings.png" alt="" width={196} height={202} />
+          <div className="container narrow">
+            <div className="colours-card center">
+              <div className="colours-border" aria-hidden="true">
+                <HeroCorner className="tl" />
+                <HeroCorner className="tr" />
+                <HeroCorner className="bl" />
+                <HeroCorner className="br" />
+              </div>
               <div className="colours-title reveal">
                 <Eyebrow>Dress Code · {wedding.shortDate}</Eyebrow>
                 <h2>Colours of the Day</h2>
+                <Flourish />
               </div>
               <div className="reveal">
                 <Colours />
