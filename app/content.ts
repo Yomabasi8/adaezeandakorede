@@ -39,16 +39,15 @@ export const story = [
 export const storyClosing =
   "A beautiful connection, a deliberate choice, and a lifetime of bliss.";
 
-// PLACEHOLDER: replace with the couple's real wishlist.
-// `link` is optional; leave it out if there is no shop link.
-export const wishlist: { item: string; note: string; link?: string }[] = [
-  { item: "Kitchen Essentials", note: "Cookware, blender and the little things that make a home" },
-  { item: "Home Appliances", note: "Microwave, standing fan, washing machine" },
-  { item: "Bed & Bath", note: "Quality linens, towels and duvets" },
-  { item: "Dinnerware Set", note: "For many shared meals and Sunday lunches" },
-  { item: "Honeymoon Fund", note: "Help us make our first memories as husband and wife" },
-  { item: "Home Décor", note: "Art, frames and pieces to make our house a home" },
-];
+// The couple's wishlist. `note` and `link` are optional.
+export const wishlist: { item: string; note?: string; link?: string }[] = [
+  { item: "Gas Cooker", note: "Maxi or Hisense, 60\u00a0×\u00a060" },
+  { item: "Microwave" },
+  { item: "Washing Machine" },
+  { item: "Air Fryer" },
+  { item: "Deep Freezer" },
+  { item: "Vacuum Cleaner" },
+]
 
 export const account = {
   bankName: "Fidelity Bank",

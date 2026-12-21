@@ -35,12 +35,12 @@ export function HeroVideo() {
     <video
       ref={ref}
       className="hero-video"
-      src="/video/hands-sunset.mp4"
-      poster="/video/hands-sunset-poster.jpg"
+      src="/video/hands-clasp.mp4"
+      poster="/video/hands-clasp-poster.jpg"
       muted
       playsInline
       preload="auto"
-      aria-label="Two hands reaching for each other at sunset and touching, an engagement ring on her finger"
+      aria-label="Two hands coming together and clasping at sunset, an engagement ring on her finger"
     />
   );
 }

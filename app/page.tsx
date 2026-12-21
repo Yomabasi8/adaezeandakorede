@@ -262,7 +262,7 @@ export default function Home() {
                 <li key={w.item} className="wish reveal">
                   <span className="wish-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{w.item}</h3>
-                  <p>{w.note}</p>
+                  {w.note && <p>{w.note}</p>}
                   {w.link && (
                     <a href={w.link} target="_blank" rel="noopener noreferrer" className="wish-link">
                       View item →
