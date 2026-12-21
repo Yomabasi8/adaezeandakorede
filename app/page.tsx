@@ -4,7 +4,7 @@ import { CopyButton } from "./components/CopyButton";
 import { Colours } from "./components/Colours";
 import { Envelope } from "./components/Envelope";
 import { RevealObserver } from "./components/RevealObserver";
-import { account, couple, story, storyClosing, toast, wedding, wishlist } from "./content";
+import { account, couple, galleries, story, storyClosing, toast, wedding, wishlist } from "./content";
 
 const googleCalendarUrl =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
@@ -172,6 +172,36 @@ export default function Home() {
               <footer>Cheers</footer>
             </blockquote>
             <Flourish />
+          </div>
+        </section>
+
+        {/* ── View our pictures: one button per Google Drive album ── */}
+        <section id="pictures" className="section section-navy pictures-section">
+          <div className="container narrow center">
+            <div className="section-title reveal">
+              <Eyebrow>Memories</Eyebrow>
+              <h2>View Our Pictures</h2>
+              <Flourish light />
+            </div>
+            <ul className="albums reveal">
+              {galleries.map((g) => (
+                <li key={g.label}>
+                  {g.link ? (
+                    <a className="album" href={g.link} target="_blank" rel="noopener noreferrer">
+                      <span className="album-label">{g.label}</span>
+                      <span className="album-note">
+                        View album <span aria-hidden="true">→</span>
+                      </span>
+                    </a>
+                  ) : (
+                    <span className="album is-soon" aria-disabled="true">
+                      <span className="album-label">{g.label}</span>
+                      <span className="album-note">Coming soon</span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

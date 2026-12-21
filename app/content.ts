@@ -66,3 +66,12 @@ export const colours: { name: string; hex: string; group?: string }[] = [
 ];
 export const coloursNote =
   "We would love for you to celebrate with us dressed in the colours of our day.";
+
+// Photo albums. Paste each Google Drive share link into `link` when it is ready;
+// until then the button shows "Coming soon" and can't be clicked.
+export const galleries: { label: string; link: string }[] = [
+  { label: "Proposal", link: "" },
+  { label: "Introduction", link: "" },
+  { label: "Traditional Marriage", link: "" },
+  { label: "White Wedding", link: "" },
+];
