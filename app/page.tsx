@@ -277,7 +277,7 @@ export default function Home() {
 
         {/* ── Footer ─────────────────────────────────────────── */}
         <footer className="site-footer">
-          <p className="footer-mono">A &amp; K</p>
+          <p className="footer-mono">A &amp; A</p>
           <Flourish light />
           <p className="footer-date">{wedding.shortDate}</p>
           <p className="footer-hashtag">{couple.hashtag}</p>
