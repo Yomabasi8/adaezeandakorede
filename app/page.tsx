@@ -253,8 +253,6 @@ export default function Home() {
         <section id="gift" className="section section-paper">
           <div className="container narrow">
             <div className="account-card reveal">
-              <div className="account-corner tl" aria-hidden="true" />
-              <div className="account-corner br" aria-hidden="true" />
               <Eyebrow>Cash Gift</Eyebrow>
               <h2>Bless the Couple</h2>
               <Flourish />

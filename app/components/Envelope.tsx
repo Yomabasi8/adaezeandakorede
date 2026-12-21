@@ -64,7 +64,7 @@ export function Envelope({ hashtag }: { hashtag: string }) {
             aria-label="Open the invitation"
             disabled={stage !== "closed"}
           >
-            <Image src="/seal-sage.png" alt="" width={516} height={516} priority />
+            <Image src="/seal.png" alt="" width={516} height={516} priority />
           </button>
 
           <p className="env-tap">Tap to Open</p>

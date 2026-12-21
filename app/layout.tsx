@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Adaeze & Akorede · 20.02.2027",
     description: "Tap to open our invitation. #AA4ever",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Two hands reaching for each other at sunset, an engagement ring on her finger" }],
+    images: [{ url: "/og-hands.jpg", width: 1200, height: 630, alt: "Their hands resting together, her engagement ring on show" }],
   },
   twitter: { card: "summary_large_image" },
 };
