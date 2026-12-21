@@ -555,12 +555,41 @@ html.is-open .hero-card {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
-.heart-divider {
-  display: block;
-  width: 240px;
-  height: 34px;
-  margin: 0.5rem auto 0;
+
+/* ── Our Story: the note card ── */
+.story-note-section {
+  background: #3d0103;
+  /* no bottom padding: the arm runs to the section's edge, as if reaching in from below */
+  padding-top: clamp(1rem, 4vw, 3rem);
 }
+.note-wrap {
+  width: min(100%, 620px);
+  margin-inline: auto;
+}
+/* Top (bow) and bottom (hand) slices sit over a plain paper strip that repeats
+   to fit however much story there is. Padding % is relative to the card width. */
+.note {
+  padding: 47% 13% 56%;
+  background:
+    url("/note-top.jpg") center top / 100% auto no-repeat,
+    url("/note-bottom.jpg") center bottom / 100% auto no-repeat,
+    url("/note-mid.jpg") center top / 100% auto repeat-y;
+}
+.note .section-title { margin-bottom: 0; }
+.note .section-title h2 { color: var(--wine); }
+.note .portrait { width: min(62vw, 300px); margin-top: 4.5rem; }
+.note .portrait figcaption {
+  color: var(--wine);
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  white-space: nowrap;
+}
+.note .timeline-year { color: var(--gold); border-color: var(--gold-soft); }
+.note .timeline-item h3 { color: var(--wine); }
+.note .timeline-item p { color: var(--ink-soft); }
+.note .timeline-item:not(:last-child)::after {
+  background: linear-gradient(180deg, transparent, var(--gold-soft), transparent);
+}
+.note .story-closing { color: var(--ink); }
 
 /* ── Gilded frame ── */
 .portrait {
@@ -702,50 +731,6 @@ html.is-open .hero-card {
   color: #fbefd9;
 }
 
-/* ═══════════════ A Glimpse of Us ═══════════════ */
-
-.glimpse-section { overflow: hidden; }
-.glimpse {
-  --card-w: clamp(190px, 58vw, 290px);
-  --gap: clamp(1rem, 3vw, 1.75rem);
-  position: relative;
-  padding-block: 1.5rem 2rem;
-  /* soften the strip's ends */
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.glimpse-track {
-  display: flex;
-  gap: var(--gap);
-  width: max-content;
-  animation: glimpse-scroll 60s linear infinite;
-}
-.glimpse:hover .glimpse-track { animation-play-state: paused; }
-@keyframes glimpse-scroll {
-  to { transform: translateX(calc(-50% - var(--gap) / 2)); }
-}
-.glimpse-card {
-  flex: none;
-  width: var(--card-w);
-  margin: 0;
-  padding: 10px 10px 36px;
-  background: #fffdf8;
-  border: 1px solid var(--gold-pale);
-  box-shadow: 0 22px 40px -26px rgba(58, 42, 34, 0.55);
-}
-.glimpse-card:nth-child(odd) { transform: rotate(-2deg); }
-.glimpse-card:nth-child(even) { transform: rotate(2deg) translateY(14px); }
-.glimpse-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  height: auto;
-  object-fit: cover;
-}
-@media (prefers-reduced-motion: reduce) {
-  .glimpse { overflow-x: auto; }
-  .glimpse-track { animation: none; }
-}
-
 /* ═══════════════ Toast ═══════════════ */
 
 .glasses {
@@ -859,7 +844,6 @@ html.is-open .hero-card {
   width: 112%;
   height: 112%;
   fill: var(--wine);
-  filter: drop-shadow(0 4px 6px rgba(122, 27, 33, 0.35));
   animation: heartbeat 2.4s ease-in-out infinite;
 }
 .calendar-day.is-wedding span { position: relative; }
@@ -939,76 +923,139 @@ html.is-open .hero-card {
 
 /* ═══════════════ Colours of the Day ═══════════════ */
 
-.colours-seal {
+.colours-section {
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 8vw, 4.5rem);
+  /* watercolour wash: rose at the top right, deep wine to near-black at the bottom left */
+  background:
+    radial-gradient(55% 35% at 88% 4%, rgba(226, 160, 178, 0.95), transparent 70%),
+    radial-gradient(45% 30% at 60% 0%, rgba(201, 120, 145, 0.7), transparent 70%),
+    radial-gradient(40% 35% at 95% 45%, rgba(170, 60, 90, 0.6), transparent 70%),
+    radial-gradient(50% 40% at 5% 55%, rgba(120, 10, 32, 0.8), transparent 70%),
+    linear-gradient(165deg, #b5506c 0%, #8e2040 30%, #6b0d22 55%, #3a040f 80%, #1b0206 100%);
+}
+
+/* The ribbon frame is drawn with border-image: its corners keep their shape and
+   the sides stretch to fit the content. Sizes use cqw (1% of the card width). */
+.ribbon-wrap {
+  width: min(100% - 1.5rem, 560px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.ribbon-card {
+  border-style: solid;
+  border-width: 11cqw 9.5cqw;
+  border-image: url("/ribbon-frame.png") 110 95 fill / 11cqw 9.5cqw stretch;
+  padding: 0 3cqw 5cqw;
+  filter: drop-shadow(0 24px 40px rgba(20, 0, 6, 0.45));
+  /* never shorter than the frame's own proportions, so the scrolls aren't squashed */
+  aspect-ratio: 1000 / 1395;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ribbon-rings {
   display: block;
-  width: 72px;
+  width: 19cqw;
   height: auto;
-  margin: 0 auto 1.5rem;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+  margin: 0 auto 3cqw;
 }
-#colours .section-title { margin-bottom: 2.75rem; }
-.swatch-group + .swatch-group { margin-top: 2rem; }
-.swatch-group-label {
-  margin: 0 0 1rem;
-  font-family: var(--script);
-  font-size: 2rem;
-  color: #e9c977;
+.ribbon-card .colours-title h2 {
+  font-size: 8.4cqw;
+  white-space: nowrap;
 }
-.swatches {
+.ribbon-card .swatches {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.25rem 1.1rem;
 }
 .swatch {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  width: 72px;
 }
-/* A plain, flat colour chip. */
 .swatch-chip {
-  --c: #c9a45a;
-  width: 64px;
-  height: 64px;
+  --c: #e9dcc6;
   border-radius: 50%;
   background: var(--c);
-  box-shadow:
-    0 0 0 2px #4f0c12,
-    0 0 0 3px #e9c977;
 }
 .swatch-chip.is-soon {
   background:
-    linear-gradient(110deg, rgba(233, 201, 119, 0.12) 30%, rgba(255, 240, 200, 0.45) 50%, rgba(233, 201, 119, 0.12) 70%)
-      0 0 / 250% 100%,
-    rgba(255, 255, 255, 0.04);
+    linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%) 0 0 / 250% 100%,
+    #e9dcc6;
   animation: shimmer 2.8s ease-in-out infinite;
 }
-.swatch:nth-child(2) .is-soon { animation-delay: 0.2s; }
-.swatch:nth-child(3) .is-soon { animation-delay: 0.4s; }
-.swatch:nth-child(4) .is-soon { animation-delay: 0.6s; }
-.swatch:nth-child(5) .is-soon { animation-delay: 0.8s; }
 @keyframes shimmer {
   0% { background-position: 100% 0, 0 0; }
   100% { background-position: -150% 0, 0 0; }
 }
 .swatch-name {
   font-family: var(--sans);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(251, 239, 217, 0.8);
 }
+.swatch-group + .swatch-group { margin-top: 2rem; }
+.swatch-group-label {
+  margin: 0 0 1rem;
+  font-family: var(--script);
+  font-size: 2rem;
+  color: var(--wine);
+}
+
+/* Plain round colour circles: two by two on phones, one row on wider cards. */
+.ribbon-card .swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7cqw 4cqw;
+  max-width: 64cqw;
+  margin-inline: auto;
+}
+@container (min-width: 460px) {
+  .ribbon-card .swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+.ribbon-card .swatch {
+  width: auto;
+  gap: 0.75rem;
+}
+.ribbon-card .swatch-chip {
+  width: 72px;
+  height: 72px;
+  box-shadow:
+    inset 0 0 0 1px rgba(58, 42, 34, 0.12),
+    0 0 0 3px #fff,
+    0 0 0 4px var(--gold);
+}
+.ribbon-card .swatch-name {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.ribbon-card .colours-note {
+  margin-top: 2rem;
+  font-size: max(3.6cqw, 1.05rem);
+  line-height: 1.45;
+}
+
+.colours-title { margin-bottom: clamp(1.75rem, 6vw, 2.75rem); }
+.colours-title h2 {
+  margin: 0.4rem 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 10.6vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--wine);
+}
+
 .colours-note {
   max-width: 30rem;
-  margin: 2.25rem auto 0;
+  margin: 2.75rem auto 0;
   font-style: italic;
   font-size: 1.25rem;
-  color: #fbefd9;
+  color: var(--ink);
 }
 
 /* ═══════════════ Wishlist ═══════════════ */

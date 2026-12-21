@@ -110,31 +110,3 @@ export function OrnateFrame({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-
-/** Gold divider with scrolls and a heart, for dark backgrounds. */
-export function HeartDivider() {
-  return (
-    <svg className="heart-divider" viewBox="0 0 280 40" aria-hidden="true">
-      <defs>
-        <linearGradient id="gilt-line" x1="0" x2="1">
-          <stop offset="0" stopColor="#c0902f" />
-          <stop offset=".5" stopColor="#f6dc8e" />
-          <stop offset="1" stopColor="#c0902f" />
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#gilt-line)" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M8 22h70M202 22h70" />
-        <circle cx="8" cy="22" r="2.6" fill="#e9c977" stroke="none" />
-        <circle cx="272" cy="22" r="2.6" fill="#e9c977" stroke="none" />
-        <path d="M78 22c10-12 26-14 34-6 5 5 1 12-5 10-4-2-3-7 1-7" />
-        <path d="M202 22c-10-12-26-14-34-6-5 5-1 12 5 10 4-2 3-7-1-7" />
-        <path d="M84 24c12 8 26 8 34 2M196 24c-12 8-26 8-34 2" />
-        <path
-          d="M140 34c-12-8-18-16-14-23 3-5 10-5 14 1 4-6 11-6 14-1 4 7-2 15-14 23Z"
-          fill="#e9c977"
-          fillOpacity=".25"
-        />
-      </g>
-    </svg>
-  );
-}

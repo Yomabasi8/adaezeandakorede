@@ -1,6 +1,8 @@
 import { colours, coloursNote } from "../content";
 
-function Swatch({ hex, name }: { hex?: string; name: string }) {
+type Item = { name: string; hex?: string; group?: string };
+
+function Swatch({ name, hex }: Item) {
   return (
     <li className="swatch">
       <span
@@ -8,45 +10,38 @@ function Swatch({ hex, name }: { hex?: string; name: string }) {
         style={hex ? ({ "--c": hex } as React.CSSProperties) : undefined}
         aria-hidden="true"
       />
-      {name && <span className="swatch-name">{name}</span>}
+      {hex && <span className="swatch-name">{name}</span>}
     </li>
   );
 }
 
 export function Colours() {
-  if (colours.length === 0) {
-    return (
-      <>
-        <ul className="swatches">
-          {Array.from({ length: 4 }, (_, i) => (
-            <Swatch key={i} name="" />
-          ))}
-        </ul>
-        <p className="colours-note">Our colours will be revealed soon.</p>
-      </>
-    );
-  }
+  const list: Item[] = colours.length
+    ? colours
+    : Array.from({ length: 4 }, () => ({ name: "Coming soon" }));
 
   // Group into rows (e.g. Ladies / Gentlemen) when groups are given.
-  const groups = new Map<string, typeof colours>();
-  for (const c of colours) {
+  const groups = new Map<string, Item[]>();
+  for (const c of list) {
     const key = c.group ?? "";
     groups.set(key, [...(groups.get(key) ?? []), c]);
   }
 
   return (
     <>
-      {[...groups].map(([group, list]) => (
+      {[...groups].map(([group, items]) => (
         <div key={group} className="swatch-group">
           {group && <p className="swatch-group-label">{group}</p>}
           <ul className="swatches">
-            {list.map((c) => (
-              <Swatch key={c.name} hex={c.hex} name={c.name} />
+            {items.map((c, i) => (
+              <Swatch key={`${c.name}-${i}`} {...c} />
             ))}
           </ul>
         </div>
       ))}
-      <p className="colours-note">{coloursNote}</p>
+      <p className="colours-note">
+        {colours.length ? coloursNote : "Our colours will be revealed soon."}
+      </p>
     </>
   );
 }

@@ -57,12 +57,6 @@ export const account = {
   accountNumber: "0000000000",
 };
 
-// "A Glimpse of Us" gallery. Add more photos to public/Images and list them here;
-// the strip repeats them automatically so it always scrolls endlessly.
-export const gallery: { src: string; width: number; height: number; alt: string }[] = [
-  { src: "/Images/couples.jpeg", width: 736, height: 920, alt: "Adaeze and Akorede, smiling together" },
-];
-
 // "Colours of the Day". Leave the list empty to show the "revealed soon" state.
 // When the colours are ready, add them like: { name: "Wine", hex: "#7A1B21" }.
 // `group` is optional, e.g. "Ladies" / "Gentlemen" to show two rows.

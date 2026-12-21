@@ -3,8 +3,7 @@ import { Countdown } from "./components/Countdown";
 import { CopyButton } from "./components/CopyButton";
 import { Colours } from "./components/Colours";
 import { Envelope } from "./components/Envelope";
-import { Glimpse } from "./components/Glimpse";
-import { HeartDivider, OrnateFrame } from "./components/OrnateFrame";
+import { OrnateFrame } from "./components/OrnateFrame";
 import { RevealObserver } from "./components/RevealObserver";
 import { account, couple, story, storyClosing, toast, wedding, wishlist } from "./content";
 
@@ -143,54 +142,43 @@ export default function Home() {
         <div className="hero-pause" aria-hidden="true" />
 
         {/* ── Our Story ──────────────────────────────────────── */}
-        <section id="story" className="section section-maroon">
-          <div className="maroon-vines maroon-vines-tl" aria-hidden="true" />
-          <div className="maroon-vines maroon-vines-br" aria-hidden="true" />
-          <div className="container narrow">
-            <div className="section-title reveal">
-              <Eyebrow>A Note From Us</Eyebrow>
-              <h2>Our Story</h2>
-              <HeartDivider />
-            </div>
+        <section id="story" className="story-note-section">
+          {/* An ivory note card with a lace bow, held by a gloved hand. */}
+          <div className="note-wrap">
+            <div className="note">
+              <div className="section-title reveal">
+                <Eyebrow>A Note From Us</Eyebrow>
+                <h2>Our Story</h2>
+                <Flourish />
+              </div>
 
-            <figure className="portrait reveal">
-              <OrnateFrame>
-                <Image
-                  src="/Images/couples.jpeg"
-                  alt={`${couple.bride} and ${couple.groom}, smiling, dressed in white`}
-                  width={736}
-                  height={920}
-                  sizes="(max-width: 520px) 75vw, 360px"
-                />
-              </OrnateFrame>
-              <figcaption>{couple.bride} &amp; {couple.groom}</figcaption>
-            </figure>
+              <figure className="portrait reveal">
+                <OrnateFrame>
+                  <Image
+                    src="/Images/couples.jpeg"
+                    alt={`${couple.bride} and ${couple.groom}, smiling, dressed in white`}
+                    width={736}
+                    height={920}
+                    sizes="(max-width: 520px) 62vw, 300px"
+                  />
+                </OrnateFrame>
+                <figcaption>{couple.bride} &amp; {couple.groom}</figcaption>
+              </figure>
 
-            <ol className="timeline">
-              {story.map((s) => (
-                <li key={s.year} className="timeline-item reveal">
-                  <span className="timeline-year">{s.year}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
+              <ol className="timeline">
+                {story.map((s) => (
+                  <li key={s.year} className="timeline-item reveal">
+                    <span className="timeline-year">{s.year}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
 
-            <p className="story-closing reveal">{storyClosing}</p>
-            <HeartDivider />
-          </div>
-        </section>
-
-        {/* ── A Glimpse of Us ───────────────────────────────── */}
-        <section id="glimpse" className="section section-paper glimpse-section">
-          <div className="container">
-            <div className="section-title reveal">
-              <Eyebrow>Moments</Eyebrow>
-              <h2>A Glimpse of Us</h2>
+              <p className="story-closing reveal">{storyClosing}</p>
               <Flourish />
             </div>
           </div>
-          <Glimpse />
         </section>
 
         {/* ── Toast ──────────────────────────────────────────── */}
@@ -228,9 +216,6 @@ export default function Home() {
                   <a className="btn btn-outline" href={googleCalendarUrl} target="_blank" rel="noopener noreferrer">
                     Google Calendar
                   </a>
-                  <a className="btn btn-outline" href="/adaeze-akorede-wedding.ics" download>
-                    Apple / Outlook
-                  </a>
                 </div>
               </div>
 
@@ -244,17 +229,18 @@ export default function Home() {
         </section>
 
         {/* ── Colours of the Day ─────────────────────────────── */}
-        <section id="colours" className="section section-maroon">
-          <div className="maroon-vines maroon-vines-tl" aria-hidden="true" />
-          <div className="container narrow center">
-            <Image className="colours-seal reveal" src="/seal.png" alt="" width={516} height={516} />
-            <div className="section-title reveal">
-              <Eyebrow>Dress Code</Eyebrow>
-              <h2>Colours of the Day</h2>
-              <HeartDivider />
-            </div>
-            <div className="reveal">
-              <Colours />
+        <section id="colours" className="section colours-section">
+          {/* A white card inside a wine ribbon frame, with gold rings, on a watercolour wash. */}
+          <div className="ribbon-wrap">
+            <div className="ribbon-card center">
+              <Image className="ribbon-rings" src="/rings.png" alt="" width={196} height={202} />
+              <div className="colours-title reveal">
+                <Eyebrow>Dress Code · {wedding.shortDate}</Eyebrow>
+                <h2>Colours of the Day</h2>
+              </div>
+              <div className="reveal">
+                <Colours />
+              </div>
             </div>
           </div>
         </section>
