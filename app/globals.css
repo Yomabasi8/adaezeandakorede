@@ -389,6 +389,17 @@ html.is-open .hero-card {
   /* lift the clasped hands clear of the names; the solid shade covers the bottom */
   transform: translateY(-12%);
 }
+/* If a phone still refuses to play, the poster drifts gently instead of sitting still. */
+.hero-video.is-still {
+  animation: hero-still-drift 9s ease-out both;
+}
+@keyframes hero-still-drift {
+  from { transform: translateY(-12%) scale(1); }
+  to { transform: translateY(-12%) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video.is-still { animation: none; }
+}
 /* Wine shade rising from the bottom so the names read over the white shirts. */
 .hero-shade {
   position: absolute;
