@@ -3,6 +3,7 @@ import { Countdown } from "./components/Countdown";
 import { CopyButton } from "./components/CopyButton";
 import { Colours } from "./components/Colours";
 import { Envelope } from "./components/Envelope";
+import { HeroVideo } from "./components/HeroVideo";
 import { OrnateFrame } from "./components/OrnateFrame";
 import { RevealObserver } from "./components/RevealObserver";
 import { account, couple, story, storyClosing, toast, wedding, wishlist } from "./content";
@@ -104,14 +105,7 @@ export default function Home() {
         <header className="hero">
           <div className="hero-backdrop" aria-hidden="true" />
           <div className="hero-card">
-            <Image
-              className="hero-photo"
-              src="/Images/couples.jpeg"
-              alt={`${couple.bride} and ${couple.groom}, smiling, dressed in white`}
-              fill
-              sizes="(max-width: 560px) 100vw, 480px"
-              priority
-            />
+            <HeroVideo />
             <div className="hero-shade" aria-hidden="true" />
             <div className="hero-border" aria-hidden="true">
               <HeroCorner className="tl" />
@@ -155,10 +149,10 @@ export default function Home() {
               <figure className="portrait reveal">
                 <OrnateFrame>
                   <Image
-                    src="/Images/couples.jpeg"
-                    alt={`${couple.bride} and ${couple.groom}, smiling, dressed in white`}
-                    width={736}
-                    height={920}
+                    src="/Images/rings.jpeg"
+                    alt="Two gold wedding bands set with diamonds"
+                    width={700}
+                    height={700}
                     sizes="(max-width: 520px) 62vw, 300px"
                   />
                 </OrnateFrame>

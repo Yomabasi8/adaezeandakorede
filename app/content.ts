@@ -50,11 +50,10 @@ export const wishlist: { item: string; note: string; link?: string }[] = [
   { item: "Home Décor", note: "Art, frames and pieces to make our house a home" },
 ];
 
-// PLACEHOLDER: replace with the couple's real account details before sharing the link.
 export const account = {
-  bankName: "Bank Name",
-  accountName: "Account Name",
-  accountNumber: "0000000000",
+  bankName: "Fidelity Bank",
+  accountName: "Ruth Onyeogi O.",
+  accountNumber: "6237561182",
 };
 
 // "Colours of the Day". Leave the list empty to show the "revealed soon" state.

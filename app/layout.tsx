@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Adaeze & Akorede · 20.02.2027",
     description: "Tap to open our invitation. #AandKForever",
-    images: ["/Images/couples.jpeg"],
+    images: ["/Images/hands.jpeg"],
   },
 };
 
