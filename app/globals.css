@@ -695,11 +695,10 @@ html.is-open .hero-photo {
 
 /* ═══════════════ Calendar + countdown ═══════════════ */
 
-.date-location { margin-top: 1.5rem; }
-.date-location p {
-  margin: 0.4rem 0 0;
+.date-location {
+  margin: 1.5rem 0 0;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+  font-size: clamp(1.2rem, 4.5vw, 1.6rem);
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--ink);

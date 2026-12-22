@@ -212,10 +212,7 @@ export default function Home() {
               <Eyebrow>Save the Date</Eyebrow>
               <h2>{wedding.shortDate}</h2>
               <Flourish />
-              <div className="date-location">
-                <Eyebrow>Location</Eyebrow>
-                <p>{wedding.location}</p>
-              </div>
+              <p className="date-location">Location: {wedding.location}</p>
             </div>
 
             <div className="date-grid">
