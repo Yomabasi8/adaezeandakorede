@@ -57,6 +57,8 @@ export const rsvp = {
     { display: "0814 854 7234", tel: "+2348148547234" },
     { display: "0704 480 3073", tel: "+2347044803073" },
   ],
+  // Pre-filled in the WhatsApp chat when a guest picks "WhatsApp".
+  whatsappMessage: "Hello! I would like to RSVP for Adaeze & Akorede's wedding on 20 February 2027.",
 };
 
 export const account = {

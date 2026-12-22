@@ -1082,6 +1082,35 @@ html.is-open .hero-photo {
   letter-spacing: 0.18em;
 }
 .rsvp-phone:hover { background: var(--gold-soft); color: var(--navy-deep); }
+.rsvp-contact.is-open .rsvp-phone { background: var(--gold-soft); color: var(--navy-deep); }
+.rsvp-options {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.rsvp-options[hidden] { display: none; }
+.rsvp-option {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation: rsvp-pop 0.25s var(--ease-out);
+}
+.rsvp-option:hover { background: var(--gold-pale); }
+@keyframes rsvp-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-option { animation: none; }
+}
 
 /* ═══════════════ View our pictures ═══════════════ */
 

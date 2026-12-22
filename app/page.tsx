@@ -4,6 +4,7 @@ import { CopyButton } from "./components/CopyButton";
 import { Colours } from "./components/Colours";
 import { Envelope } from "./components/Envelope";
 import { RevealObserver } from "./components/RevealObserver";
+import { RsvpPhone } from "./components/RsvpPhone";
 import { account, couple, galleries, rsvp, story, storyClosing, toast, wedding, wishlist } from "./content";
 
 const googleCalendarUrl =
@@ -246,9 +247,7 @@ export default function Home() {
             <ul className="rsvp-phones reveal">
               {rsvp.phones.map((p) => (
                 <li key={p.tel}>
-                  <a className="btn rsvp-phone" href={`tel:${p.tel}`}>
-                    {p.display}
-                  </a>
+                  <RsvpPhone display={p.display} tel={p.tel} message={rsvp.whatsappMessage} />
                 </li>
               ))}
             </ul>
