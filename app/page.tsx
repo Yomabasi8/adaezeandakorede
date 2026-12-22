@@ -120,7 +120,7 @@ export default function Home() {
 
         {/* ── Our Story ──────────────────────────────────────── */}
         <section id="story" className="story-note-section">
-          {/* An ivory note card with a lace bow, held by a gloved hand. */}
+          {/* An ivory note card. */}
           <div className="note-wrap">
             <div className="note">
               <div className="section-title reveal">

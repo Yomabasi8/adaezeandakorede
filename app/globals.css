@@ -541,20 +541,19 @@ html.is-open .hero-photo {
 /* ── Our Story: the note card ── */
 .story-note-section {
   background: #1f2a44;
-  /* no bottom padding: the arm runs to the section's edge, as if reaching in from below */
-  padding-top: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(1rem, 4vw, 3rem);
 }
 .note-wrap {
   width: min(100%, 620px);
   margin-inline: auto;
 }
-/* Top (card edge) and bottom (hand) slices sit over a plain paper strip that repeats
+/* Top and bottom (card edge) slices sit over a plain paper strip that repeats
    to fit however much story there is. Padding % is relative to the card width. */
 .note {
-  padding: 23% 13% 56%;
+  padding: 23% 13%;
   background:
     url("/note-top.jpg?v=3") center top / 100% auto no-repeat,
-    url("/note-bottom.jpg?v=4") center bottom / 100% auto no-repeat,
+    url("/note-end.jpg?v=1") center bottom / 100% auto no-repeat,
     url("/note-mid.jpg?v=3") center top / 100% auto repeat-y;
 }
 .note .section-title { margin-bottom: 0; }
