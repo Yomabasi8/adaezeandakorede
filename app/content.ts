@@ -13,6 +13,7 @@ export const wedding = {
   weekday: "Saturday",
   longDate: "20 February 2027",
   shortDate: "20 · 02 · 2027",
+  location: "Asaba, Delta State",
 };
 
 export const toast =
@@ -49,6 +50,15 @@ export const wishlist: { item: string; note?: string; link?: string }[] = [
   { item: "Vacuum Cleaner" },
 ]
 
+// RSVP. `tel` is the number in international form, used for the tap-to-call link.
+export const rsvp = {
+  text: "Kindly RSVP to confirm your attendance and reserve your accommodation slot.",
+  phones: [
+    { display: "0814 854 7234", tel: "+2348148547234" },
+    { display: "0704 480 3073", tel: "+2347044803073" },
+  ],
+};
+
 export const account = {
   bankName: "Fidelity Bank",
   accountName: "Ruth Onyeogi O.",
@@ -70,8 +80,8 @@ export const coloursNote =
 // Photo albums. Paste each Google Drive share link into `link` when it is ready;
 // until then the button shows "Coming soon" and can't be clicked.
 export const galleries: { label: string; link: string }[] = [
-  { label: "Proposal", link: "" },
-  { label: "Introduction", link: "" },
+  { label: "Proposal", link: "https://drive.google.com/drive/folders/1SHn8FEUXnuLxnPQGUfr2MW7Yt1oaEN06" },
+  { label: "Introduction", link: "https://drive.google.com/drive/folders/1TaAmM6lI8yq7jyzFbUnHEKt-tImF5lhp" },
   { label: "Traditional Marriage", link: "" },
   { label: "White Wedding", link: "" },
 ];

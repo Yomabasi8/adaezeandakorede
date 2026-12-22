@@ -4,7 +4,7 @@ import { CopyButton } from "./components/CopyButton";
 import { Colours } from "./components/Colours";
 import { Envelope } from "./components/Envelope";
 import { RevealObserver } from "./components/RevealObserver";
-import { account, couple, galleries, story, storyClosing, toast, wedding, wishlist } from "./content";
+import { account, couple, galleries, rsvp, story, storyClosing, toast, wedding, wishlist } from "./content";
 
 const googleCalendarUrl =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
@@ -212,6 +212,10 @@ export default function Home() {
               <Eyebrow>Save the Date</Eyebrow>
               <h2>{wedding.shortDate}</h2>
               <Flourish />
+              <div className="date-location">
+                <Eyebrow>Location</Eyebrow>
+                <p>{wedding.location}</p>
+              </div>
             </div>
 
             <div className="date-grid">
@@ -230,6 +234,27 @@ export default function Home() {
                 <Countdown isoTarget={wedding.isoStart} />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ── RSVP ───────────────────────────────────────────── */}
+        <section id="rsvp" className="section section-navy rsvp-section">
+          <div className="container narrow center">
+            <div className="section-title reveal">
+              <Eyebrow>Kindly Respond</Eyebrow>
+              <h2>R.S.V.P</h2>
+              <Flourish light />
+              <p className="section-lede">{rsvp.text}</p>
+            </div>
+            <ul className="rsvp-phones reveal">
+              {rsvp.phones.map((p) => (
+                <li key={p.tel}>
+                  <a className="btn rsvp-phone" href={`tel:${p.tel}`}>
+                    {p.display}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
