@@ -81,8 +81,8 @@ export const coloursNote =
 // Photo albums. Paste each Google Drive share link into `link` when it is ready;
 // until then the button shows "Coming soon" and can't be clicked.
 export const galleries: { label: string; link: string }[] = [
-  { label: "Proposal", link: "https://drive.google.com/drive/folders/1SHn8FEUXnuLxnPQGUfr2MW7Yt1oaEN06" },
-  { label: "Introduction", link: "https://drive.google.com/drive/folders/1TaAmM6lI8yq7jyzFbUnHEKt-tImF5lhp" },
+  { label: "Proposal", link: "https://drive.google.com/drive/folders/12PDfqaY60HoIP8bW-Ddr8rQ6dCtfRAX2" },
+  { label: "Introduction", link: "https://drive.google.com/drive/folders/10M0sTAOHkqvWb2uGHPcaQ9eLBhndtMlT" },
   { label: "Traditional Marriage", link: "" },
   { label: "White Wedding", link: "" },
 ];
